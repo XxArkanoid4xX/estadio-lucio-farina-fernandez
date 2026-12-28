@@ -33,9 +33,9 @@ export function surroundings() {
   ground.receiveShadow=true
   group.add(ground)
   // Urban frame in local stadium coordinates. The town grid recedes toward the valley.
-  const line=(a:[number,number],b:[number,number],width:number,tone:string)=>{
+  const line=(a:[number,number],b:[number,number],width:number,tone:string,level:number)=>{
     const x=b[0]-a[0], z=b[1]-a[1]
-    street.box([(a[0]+b[0])/2,-.113,(a[1]+b[1])/2],[width,.115,Math.hypot(x,z)],tone,Math.atan2(x,z))
+    street.box([(a[0]+b[0])/2,level-.0575,(a[1]+b[1])/2],[width,.115,Math.hypot(x,z)],tone,Math.atan2(x,z))
   }
   const asphalt='#696768', sidewalk='#c5b69f'
   street.box([0,-.152,-3],[124,.18,194],'#cac1ad')
@@ -43,13 +43,13 @@ export function surroundings() {
   street.box([0,-.103,6],[74,.085,117],'#517358')
   street.box([0,-.073,-64],[78,.044,18],'#a8b1aa')
   for(const [x1,z1,x2,z2] of [[-66,-200,-66,184],[-66,63,-23,108],[-23,108,170,108],[89,-95,32,82],[32,82,6,142],[-200,-111,230,-111],[107,-190,107,220],[-179,-190,-179,210],[-201,150,205,150]]){
-    line([x1,z1],[x2,z2],12.1,sidewalk)
-    line([x1,z1],[x2,z2],8.4,asphalt)
+    line([x1,z1],[x2,z2],12.1,sidewalk,-.09)
+    line([x1,z1],[x2,z2],8.4,asphalt,-.04)
   }
-  for(let i=-19;i<=19;i++)street.box([-66,-.051,i*7],[.11,.011,2.7],'#ddd3ad')
+  for(let i=-19;i<=19;i++)street.box([-66,.002,i*7],[.11,.011,2.7],'#ddd3ad')
   for (let k=0;k<10;k++) {
-    street.box([-70.1+k*.9,-.046,-48],[.44,.012,2.8],'#e4e1cb')
-    street.box([-1+k*.9,-.041,108],[.48,.018,3.05],'#e4e1cb')
+    street.box([-70.1+k*.9,.002,-48],[.44,.012,2.8],'#e4e1cb')
+    street.box([-1+k*.9,.002,108],[.48,.018,3.05],'#e4e1cb')
   }
   const swatches=['#c39978','#d6d1c3','#d3c1a0','#e2b388','#babcb6','#dcbba0','#beb9ad']
   const tin=['#966652','#946f65','#cac2b3','#72818a','#9e8e82','#a77560','#a6b3b7']
